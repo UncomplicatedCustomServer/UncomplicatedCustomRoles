@@ -8,6 +8,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+using InventorySystem.Items;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -107,7 +108,7 @@ internal class SpawnManager
         SummonCustomSubclass(player, id, doBypassRoleOverwrite);
     }
 
-    public static void SummonCustomSubclass(Player player, int id, bool doBypassRoleOverwrite = true)
+    public static void SummonCustomSubclass(Player player, int id, bool doBypassRoleOverwrite = true, bool keepPosition = false)
     {
         try
         {
@@ -144,7 +145,7 @@ internal class SpawnManager
 
             RoleSpawnFlags SpawnFlag = RoleSpawnFlags.None;
 
-            if (Role.SpawnSettings.Spawn == SpawnType.KeepRoleSpawn)
+            if (!keepPosition && Role.SpawnSettings.Spawn == SpawnType.KeepRoleSpawn)
                 SpawnFlag = RoleSpawnFlags.UseSpawnpoint;
 
             UcrSpawnContext.Enter();
@@ -157,10 +158,10 @@ internal class SpawnManager
                 UcrSpawnContext.Exit();
             }
 
-            if (Role.SpawnSettings.Spawn == SpawnType.KeepCurrentPositionSpawn)
+            if (keepPosition || Role.SpawnSettings.Spawn == SpawnType.KeepCurrentPositionSpawn)
                 player.Position = BasicPosition;
 
-            if (SpawnFlag == RoleSpawnFlags.None)
+            if (!keepPosition && SpawnFlag == RoleSpawnFlags.None)
                 switch (Role.SpawnSettings.Spawn)
                 {
                     case SpawnType.ZoneSpawn:
@@ -217,7 +218,7 @@ internal class SpawnManager
 
                         break;
                     case SpawnType.SpawnPointSpawn:
-                        if (Role.SpawnSettings.SpawnPoints is not null && Role.SpawnSettings.SpawnPoints.Count > 0 && SpawnPoint.TryGet(Role.SpawnSettings.SpawnPoints.RandomItem(), out SpawnPoint spawn))
+                        if (SpawnPoint.TryGet(Role.SpawnSettings.SpawnPoints?.Where(SpawnPoint.Exists).RandomValue(), out SpawnPoint spawn))
                         {
                             spawn.Spawn(player);
                         }

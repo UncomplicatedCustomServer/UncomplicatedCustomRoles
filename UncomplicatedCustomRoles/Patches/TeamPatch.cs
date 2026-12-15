@@ -16,6 +16,7 @@ using System.Reflection.Emit;
 using Achievements.Handlers;
 using Footprinting;
 using HarmonyLib;
+using Interactables;
 using Interactables.Interobjects.DoorUtils;
 using InventorySystem.Disarming;
 using InventorySystem.Items;
@@ -24,10 +25,9 @@ using InventorySystem.Searching;
 using MapGeneration.Distributors;
 using Mirror;
 using PlayerRoles;
-using PlayerRoles.PlayableScps.HumanTracker;
+using PlayerRoles.PlayableScps.Trackers;
 using PlayerRoles.PlayableScps.Scp079;
 using PlayerRoles.PlayableScps.Scp079.Rewards;
-using PlayerRoles.PlayableScps.Scp939.Mimicry;
 using PlayerStatsSystem;
 using UncomplicatedCustomRoles.API.Features;
 using UncomplicatedCustomRoles.API.Features.CustomModules;
@@ -173,7 +173,7 @@ internal class TeamFakeContextPatch
 {
     private static IEnumerable<MethodBase> TargetMethods()
     {
-        return Declared(typeof(HitboxIdentity), nameof(HitboxIdentity.IsEnemy)).Concat(Declared(typeof(GeneralKillsHandler), nameof(GeneralKillsHandler.HandleAttackerKill))).Concat(Declared(typeof(TerminationRewards), nameof(TerminationRewards.EvaluateGainReason))).Concat(Declared(typeof(MimicryRecorder), nameof(MimicryRecorder.WasKilledByTeammate))).Concat(Declared(typeof(ExplosionGrenade), nameof(ExplosionGrenade.Explode))).Concat(Declared(typeof(FlashbangGrenade), nameof(FlashbangGrenade.ServerFuseEnd))).Concat(Declared(typeof(AttackerDamageHandler), nameof(AttackerDamageHandler.ProcessDamage))).Concat(Declared(typeof(LastHumanTracker), nameof(LastHumanTracker.IsLastTarget))).Concat(Declared(typeof(Scp079Recontainer), nameof(Scp079Recontainer.OnServerRoleChanged)));
+        return Declared(typeof(HitboxIdentity), nameof(HitboxIdentity.IsEnemy)).Concat(Declared(typeof(GeneralKillsHandler), nameof(GeneralKillsHandler.HandleAttackerKill))).Concat(Declared(typeof(TerminationRewards), nameof(TerminationRewards.EvaluateGainReason))).Concat(Declared(typeof(ExplosionGrenade), nameof(ExplosionGrenade.Explode))).Concat(Declared(typeof(FlashbangGrenade), nameof(FlashbangGrenade.ServerFuseEnd))).Concat(Declared(typeof(AttackerDamageHandler), nameof(AttackerDamageHandler.ProcessDamage))).Concat(Declared(typeof(LastHumanTracker), nameof(LastHumanTracker.IsLastTarget))).Concat(Declared(typeof(Scp079Recontainer), nameof(Scp079Recontainer.OnServerRoleChanged)));
     }
 
     private static IEnumerable<MethodBase> Declared(Type type, string name)

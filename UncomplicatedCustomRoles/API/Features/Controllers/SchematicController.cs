@@ -31,27 +31,27 @@ internal class SchematicController : MonoBehaviour
     {
         // Generate the schematic
         MethodInfo method = DynamicInvoke.GetMethod("MapEditorReborn", "MapEditorReborn.API.Features.ObjectSpawner.SpawnSchematic", methodCounter: 2);
-        method ??= DynamicInvoke.GetMethod("ProjectMER", "ProjectMER.Features.ObjectSpawner.SpawnSchematic", true, 2);
+        method ??= DynamicInvoke.GetMethod("MER", "MER.Features.ObjectSpawner.SpawnSchematic", true, 2);
 
         object schematic = method?.Invoke(null, [schematicName, Vector3.zero]);
 
         if (method is null)
         {
-            LogManager.Error($"[MER Extension] Failed to import MER or ProjectMER schematic {schematicName}!\nMethod not found!");
+            LogManager.Error($"[MER Extension] Failed to import MER schematic {schematicName}!\nMethod not found!");
             Destroy(this);
             return;
         }
 
         if (schematic is null)
         {
-            LogManager.Error($"[MER Extension] Failed to import MER or ProjectMER schematic {schematicName}!\nSchematic not found!");
+            LogManager.Error($"[MER Extension] Failed to import MER schematic {schematicName}!\nSchematic not found!");
             Destroy(this);
             return;
         }
 
         if (schematic is not MonoBehaviour monoSchematic)
         {
-            LogManager.Error($"[MER Extension] Failed to import MER or ProjectMER schematic {schematicName}!\nThe schematic object was not MonoBehaviour but {schematic.GetType().FullName}!");
+            LogManager.Error($"[MER Extension] Failed to import MER schematic {schematicName}!\nThe schematic object was not MonoBehaviour but {schematic.GetType().FullName}!");
             Destroy(this);
             return;
         }

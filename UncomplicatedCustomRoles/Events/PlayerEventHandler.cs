@@ -8,6 +8,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+using InventorySystem.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -295,7 +296,8 @@ internal class PlayerEventHandler : EventHandlerBase
         if (Role is not null)
         {
             LogManager.Debug($"Summoning player {ev.Player.Nickname} ({ev.Player.PlayerId}) as {Role.Name} ({Role.Id})");
-            SpawnManager.SummonCustomSubclass(ev.Player, Role.Id);
+            bool keepPosition = ev.ChangeReason == RoleChangeReason.RemoteAdmin && !ev.SpawnFlags.HasFlag(RoleSpawnFlags.UseSpawnpoint);
+            SpawnManager.SummonCustomSubclass(ev.Player, Role.Id, true, keepPosition);
             ev.IsAllowed = false;
         }
         else
@@ -481,7 +483,7 @@ internal class PlayerEventHandler : EventHandlerBase
         }
         else if (giveStartingItems)
         {
-            InventoryItemProvider.ServerGrantLoadout(player.ReferenceHub, player.RoleBase);
+            InventoryItemProvider.ServerGrantLoadout(player.ReferenceHub, player.Role);
         }
     }
 
@@ -529,7 +531,7 @@ internal class PlayerEventHandler : EventHandlerBase
 
     public void OnChangedNickname(PlayerChangedNicknameEventArgs ev)
     {
-        if (ev.Player.ReferenceHub is null)
+        if (ev.Player is null || ev.Player.ReferenceHub is null)
             return;
 
         if (SummonedCustomRole.TryGet(ev.Player.ReferenceHub, out SummonedCustomRole customRole) && customRole.CustomInfo is not null)

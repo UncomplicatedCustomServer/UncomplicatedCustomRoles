@@ -8,6 +8,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+using InventorySystem.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -265,6 +266,7 @@ public static class PlayerExtension
             writer.WriteByte((byte)SyncList<sbyte>.Operation.OP_SET);
             writer.WriteUInt((uint)index);
             writer.WriteSByte(limit);
+            writer.WriteULong(0ul);
         });
     }
 
@@ -298,6 +300,7 @@ public static class PlayerExtension
             writer.WriteByte((byte)SyncList<ServerConfigSynchronizer.AmmoLimit>.Operation.OP_SET);
             writer.WriteInt(index);
             writer.WriteAmmoLimit(new ServerConfigSynchronizer.AmmoLimit { Limit = limit, AmmoType = type });
+            writer.WriteULong(0ul);
         });
     }
 
@@ -312,6 +315,7 @@ public static class PlayerExtension
             writer.WriteByte((byte)SyncList<ServerConfigSynchronizer.AmmoLimit>.Operation.OP_SET);
             writer.WriteInt(index);
             writer.WriteAmmoLimit(ServerConfigSynchronizer.Singleton.AmmoLimitsSync[index]);
+            writer.WriteULong(0ul);
         });
     }
 }

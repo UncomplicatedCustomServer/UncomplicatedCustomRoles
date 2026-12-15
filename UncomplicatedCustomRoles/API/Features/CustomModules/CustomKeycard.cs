@@ -8,6 +8,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+using InventorySystem.Items;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -149,7 +150,7 @@ public class CustomKeycard : CustomModule
     {
         Timing.CallDelayed(Timing.WaitForOneFrame, () =>
         {
-            if (Player is null || !Player.IsAlive)
+            if (Player is null || !CustomRole.IsValid)
                 return;
 
             if (Player.IsInventoryFull)

@@ -8,6 +8,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+using InventorySystem.Items;
 using System.Collections.Generic;
 using PlayerRoles;
 using UncomplicatedCustomRoles.API.Features;

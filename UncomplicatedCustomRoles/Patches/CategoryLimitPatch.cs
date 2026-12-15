@@ -8,6 +8,7 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+using InventorySystem.Items;
 using HarmonyLib;
 using InventorySystem.Configs;
 using InventorySystem.Items.Armor;

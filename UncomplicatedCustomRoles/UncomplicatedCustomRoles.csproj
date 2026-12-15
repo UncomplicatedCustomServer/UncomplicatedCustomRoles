@@ -30,14 +30,16 @@
 
     <ItemGroup>
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all"/>
-        <PackageReference Include="Lib.Harmony" Version="2.4.2"/>
-        <PackageReference Include="Northwood.LabAPI" Version="1.1.7"/>
-        <PackageReference Include="System.Text.Json" Version="9.0.4"/>
+        <PackageReference Include="Lib.Harmony" Version="2.4.3"/>
+        <PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.2" />
+        <PackageReference Include="System.Text.Json" Version="10.0.0" />
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Assembly-CSharp-firstpass" HintPath="$(sl_references)\Assembly-CSharp-firstpass.dll"/>
-        <Reference Include="Assembly-CSharp" Publicize="true" HintPath="$(sl_references)\Assembly-CSharp.dll"/>
+        <Reference Include="YamlDotNet" HintPath="$(sl_references)\YamlDotNet.dll"/>
+        <Reference Include="DiscordGameSDK" HintPath="$(sl_references)\DiscordGameSDK.dll"/>
+        <Reference Include="Northwood.SCPSL" HintPath="$(sl_references)\Northwood.SCPSL.dll" Publicize="true"/>
+        <Reference Include="DigitalDust" HintPath="$(sl_references)\DigitalDust.dll"/>
         <Reference Include="CommandSystem.Core" HintPath="$(sl_references)\CommandSystem.Core.dll"/>
         <Reference Include="Mirror" Publicize="true" HintPath="$(sl_references)\Mirror.dll"/>
         <Reference Include="NorthwoodLib" HintPath="$(sl_references)\NorthwoodLib.dll"/>
